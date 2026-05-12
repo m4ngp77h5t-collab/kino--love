@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Киноға шақыру 💖</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff9a9e, #ffc3a0);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    font-size: 35px;
+}
+
+.heart {
+    font-size: 80px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: green;
+    color: white;
+    transition: 0.3s;
+}
+
+#no {
+    background-color: red;
+    color: white;
+    position: absolute;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart">💖</div>
+    <h1>Менімен киноға барасың ба? 🎬</h1>
+
+    <button id="yes" onclick="yesClick()">Ия</button>
+    <button id="no" onmouseover="moveNo()">Жоқ</button>
+</div>
+
+<script>
+let yesSize = 18;
+
+function yesClick() {
+    document.body.innerHTML = "<h1 style='color:white;'>Жарайсың 💖 Күтем сені 😍</h1>";
+}
+
+function moveNo() {
+    let noBtn = document.getElementById("no");
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesSize += 5;
+    document.getElementById("yes").style.fontSize = yesSize + "px";
+}
+</script>
+
+</body>
+</html>
